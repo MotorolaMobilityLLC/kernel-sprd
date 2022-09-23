@@ -45,8 +45,7 @@
 #define ARM64_SSBD				25
 #define ARM64_MISMATCHED_CACHE_TYPE		26
 #define ARM64_SSBS				27
-#define ARM64_WORKAROUND_1188873		28
 
-#define ARM64_NCAPS				29
+#define ARM64_NCAPS				28
 
 #endif /* __ASM_CPUCAPS_H */
