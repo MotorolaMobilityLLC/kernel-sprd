@@ -3670,9 +3670,11 @@ static ssize_t charger_stop_store(struct device *dev,
 	ret = sscanf(buf, "%d", &stop_charge);
 	if (!ret)
 		return -EINVAL;
-
-	if (!is_ext_pwr_online(cm))
-		return -EINVAL;
+        /*
+	* disable for KSA , when unplug reset to charge.
+	*/
+//	if (!is_ext_pwr_online(cm))
+//		return -EINVAL;
 
 	dev_err(cm->dev, "%s;%d;%d;\n",__func__,stop_charge,ontim_charge_onoff_control);
 
@@ -3720,6 +3722,7 @@ static ssize_t charger_externally_control_show(struct device *dev,
 	return sprintf(buf, "%d\n", charger->externally_control);
 }
 
+
 static ssize_t charger_externally_control_store(struct device *dev,
 				struct device_attribute *attr, const char *buf,
 				size_t count)
@@ -3733,7 +3736,6 @@ static ssize_t charger_externally_control_store(struct device *dev,
 	int ret;
 	int externally_control;
 	int chargers_externally_control = 1;
-
 	ret = sscanf(buf, "%d", &externally_control);
 	if (ret == 0) {
 		ret = -EINVAL;
