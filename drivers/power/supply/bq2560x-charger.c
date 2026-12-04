@@ -112,7 +112,6 @@ struct bq2560x_charger_info {
 	int termination_cur;
 
 	bool is_sgm41513;
-
 };
 
 #include <ontim/ontim_dev_dgb.h>
